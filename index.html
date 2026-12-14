@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device, initial-scale=1.0">
+        <title>DevOps Learning Tracker</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header>
+            <p>MY DEVOPS JOURNEY</p>
+            <h1>Learning Tracker</h1>
+            <p>Small steps, steady progress.</p>
+        </header>
+
+        <main>
+            <section>
+                <h2>Add a learning task</h2>
+
+                <form id="taskForm">
+                    <label for="TaskTitle">What do you want to learn?</label>
+                    <input
+                        id="taskTitle"
+                        name="taskTitle"
+                        type="text"
+                        placeholder="e.g. Learn Git basics"
+                        maxlength="80"
+                        required
+                    >
+                    <label for="taskCategory">Choose a category</label>
+                    <select id="taskCategory" name="taskCategory">
+                        <option value="HTML/CSS">HTML &amp; CSS</option>
+                        <option value="JavaScript">JavaScript</option>
+                        <option value="Git">Git &amp; Github</option>
+                        <option value="Linux">Linux</option>
+                        <option value="Cloud">Cloud</option>
+                        <option value="DevOps">DevOps</option>
+                    </select>
+
+                    <button type="submit">Add task</button>
+                </form>
+            </section>
+            
+            <section>
+                <h2>Your Progress</h2>
+                <p id="progressText">0 of 0 tasks completed</p>
+
+                <div
+                    id="progressTrack"
+                    role="progressbar"
+                    aria-label="Task Completion Progress"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                >
+                <div id="progressBar"></div>
+            </div>
+
+            </section>
+
+            <section>
+                <div class="tasks-heading">
+                    <h2>your learning tasks</h2>
+                    <button id="clearCompleted" type="button">Clear completed</button>
+
+                </div>
+                <p id="emptyMessage">No tasks yet. Add your first learning task above.</p>
+                <ul id="taskList" aria-live="polite"></ul>
+            </section>
+
+        </main>
+
+        <footer>
+            Built by Thamitha Wijayasiri
+        </footer>
+        <script src="script.js"></script>
+    </body>
+</html>
