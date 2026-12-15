@@ -224,3 +224,13 @@ footer {
         flex-direction: column;
     }
 }
+
+.edit-button {
+    padding: 8px 12px;
+    background: #dff6fb;
+    color: #17435a;
+}
+
+.edit-button:hover {
+    background: #c4edf5;
+}

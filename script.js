@@ -63,6 +63,23 @@ const visibleTasks = tasks.filter((task) => {
 
     taskLabel.append(checkbox, taskText);
 
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.className = "edit-button";
+    editButton.textContent = "Edit";
+
+    editButton.addEventListener("click",() => {
+      const newTitle = prompt("Edit task title:", task.title);
+
+      if (newTitle === null) return;
+
+      const trimmedTitle = newTitle.trim();
+      if (trimmedTitle === "") return;
+
+      task.title = trimmedTitle;
+      renderTasks();
+    });
+
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
     deleteButton.className = "delete-button";
@@ -74,7 +91,7 @@ const visibleTasks = tasks.filter((task) => {
       renderTasks();
     });
 
-    taskItem.append(taskLabel, deleteButton);
+    taskItem.append(taskLabel, editButton, deleteButton);
     taskList.appendChild(taskItem);
   });
 
