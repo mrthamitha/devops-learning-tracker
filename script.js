@@ -7,7 +7,7 @@ const progressText = document.querySelector("#progressText");
 const progressTrack = document.querySelector("#progressTrack");
 const progressBar = document.querySelector("#progressBar");
 const clearCompletedButton = document.querySelector("#clearCompleted");
-
+const categoryFilter = document.querySelector("#categoryFilter");
 
 let tasks = JSON.parse(localStorage.getItem("devopsTasks") || "[]");
 
@@ -15,9 +15,22 @@ let tasks = JSON.parse(localStorage.getItem("devopsTasks") || "[]");
 function renderTasks() {
   localStorage.setItem("devopsTasks", JSON.stringify(tasks));  
   taskList.innerHTML = "";
-  emptyMessage.hidden = tasks.length > 0;
+  
+  const selectedCategory = categoryFilter.value;
+  const visibleTasks =
+    selectedCategory === "all"
+      ? tasks
+      : tasks.filter((task) => task.category === selectedCategory);
 
-  tasks.forEach((task) => {
+  emptyMessage.hidden = visibleTasks.length > 0;
+  
+  if (tasks.length === 0) {
+    emptyMessage.textContent = "No tasks yet. Add your first learning task above.";
+  } else if (visibleTasks.length === 0) {
+    emptyMessage.textContent = "No tasks in this category.";
+  }
+
+  visibleTasks.forEach((task) => {
     const taskItem = document.createElement("li");
     taskItem.className = "task-item";
 
@@ -97,6 +110,8 @@ clearCompletedButton.addEventListener("click", () => {
   tasks = tasks.filter((task) => !task.completed);
   renderTasks();
 });
+
+categoryFilter.addEventListener("change", renderTasks);
 
 
 renderTasks();
