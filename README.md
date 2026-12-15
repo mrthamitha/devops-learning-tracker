@@ -11,6 +11,7 @@ https://mrthamitha.github.io/devops-learning-tracker/
 - View a progress bar
 - Keep tasks saved in the browser with localStorage
 - Search tasks by name or category and filter by category
+- Edit task titles while keeping their completion status
 
 ## Built With
 - HTML
