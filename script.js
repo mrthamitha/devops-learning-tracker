@@ -8,7 +8,7 @@ const progressTrack = document.querySelector("#progressTrack");
 const progressBar = document.querySelector("#progressBar");
 const clearCompletedButton = document.querySelector("#clearCompleted");
 const categoryFilter = document.querySelector("#categoryFilter");
-
+const taskSearch = document.querySelector("#taskSearch");
 let tasks = JSON.parse(localStorage.getItem("devopsTasks") || "[]");
 
 
@@ -17,17 +17,25 @@ function renderTasks() {
   taskList.innerHTML = "";
   
   const selectedCategory = categoryFilter.value;
-  const visibleTasks =
-    selectedCategory === "all"
-      ? tasks
-      : tasks.filter((task) => task.category === selectedCategory);
+const searchTerm = taskSearch.value.trim().toLowerCase();
+
+const visibleTasks = tasks.filter((task) => {
+  const matchesCategory =
+    selectedCategory === "all" || task.category === selectedCategory;
+
+  const matchesSearch = `${task.title} ${task.category}`
+    .toLowerCase()
+    .includes(searchTerm);
+
+  return matchesCategory && matchesSearch;
+});
 
   emptyMessage.hidden = visibleTasks.length > 0;
   
   if (tasks.length === 0) {
     emptyMessage.textContent = "No tasks yet. Add your first learning task above.";
   } else if (visibleTasks.length === 0) {
-    emptyMessage.textContent = "No tasks in this category.";
+    emptyMessage.textContent = "No tasks match your search or category.";
   }
 
   visibleTasks.forEach((task) => {
@@ -113,5 +121,6 @@ clearCompletedButton.addEventListener("click", () => {
 
 categoryFilter.addEventListener("change", renderTasks);
 
+taskSearch.addEventListener("input", renderTasks);
 
 renderTasks();
