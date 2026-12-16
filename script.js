@@ -100,7 +100,14 @@ const visibleTasks = tasks.filter((task) => {
 
 
 function updateProgress() {
-  const completedCount = tasks.filter((task) => task.completed).length;
+  let completedCount = 0;
+
+  for (const task of tasks) {
+    if (task.completed) {
+      completedCount++;
+    }
+  }
+
   const percentage =
     tasks.length === 0 ? 0 : Math.round((completedCount / tasks.length) * 100);
 
